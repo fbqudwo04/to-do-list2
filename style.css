@@ -1,0 +1,37 @@
+#todoList {
+  max-width: 360px;
+  padding: 0;
+  list-style: none;
+}
+
+#todoList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+/* 할 일 글자는 버튼이지만 일반 텍스트처럼 보여 줌 */
+.todoText {
+  background: none;
+  border: none;
+  padding: 4px 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+/* 완료된 항목의 글자에만 취소선 적용 */
+.completed .todoText {
+  text-decoration: line-through;
+  color: #666;
+}
+
+.deleteButton {
+  flex-shrink: 0;
+  color: #a32020;
+  cursor: pointer;
+}
