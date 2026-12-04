@@ -1,19 +1,80 @@
-#todoList {
-  max-width: 360px;
-  padding: 0;
-  list-style: none;
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #f2f4f6;
+  color: #191f28;
+  font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  line-height: 1.5;
 }
 
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid #3182f6;
+  outline-offset: 2px;
+}
+
+.container { max-width: 660px; margin: 64px auto; padding: 0 20px; }
+.header { margin: 0 4px 28px; }
+.eyebrow { color: #3182f6; font-size: 12px; font-weight: 800; letter-spacing: 1.5px; }
+#title { margin: 8px 0; font-size: 36px; letter-spacing: -1.5px; }
+#message { margin: 0; color: #6b7684; font-size: 16px; }
+
+.card {
+  background: #fff;
+  border-radius: 24px;
+  padding: 24px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 20px rgba(25, 31, 40, .035);
+}
+.sectionHeading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.sectionHeading h2 { font-size: 19px; margin: 0; letter-spacing: -.5px; }
+.inputGroup { display: flex; gap: 8px; }
+#todoInput, #prioritySelect {
+  border: 1px solid transparent;
+  background: #f2f4f6;
+  color: #191f28;
+  border-radius: 12px;
+  padding: 13px 14px;
+}
+#todoInput { flex: 1; min-width: 0; }
+#todoInput::placeholder { color: #8b95a1; }
+#prioritySelect { width: 96px; cursor: pointer; }
+#addButton {
+  background: #3182f6;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 22px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+#addButton:hover { background: #1b64da; }
+
+#resetButton { color: #d92d3c; background: #feecec; border: 0; border-radius: 9px; padding: 8px 12px; font-size: 13px; font-weight: 700; }
+#resetButton:hover { background: #fcd9db; }
+#todoCount { margin: 0 0 18px; color: #6b7684; font-size: 14px; font-weight: 600; }
+.filterGroup { display: flex; gap: 4px; background: #f2f4f6; border-radius: 12px; padding: 4px; }
+.filterButton { flex: 1; color: #6b7684; background: transparent; border: 0; border-radius: 9px; padding: 10px 4px; font-size: 14px; font-weight: 700; }
+.filterButton.active { color: #2272d4; background: white; box-shadow: 0 1px 5px rgba(25, 31, 40, .08); }
+
+#todoList { padding: 0; margin: 12px 0 0; list-style: none; }
 #todoList li {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 8px 0;
+  gap: 10px;
+  padding: 16px 0;
+  border-bottom: 1px solid #f2f4f6;
 }
-
-/* 할 일 글자는 버튼이지만 일반 텍스트처럼 보여 줌 */
+#todoList li:last-child { border-bottom: 0; }
 .todoText {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  gap: 12px;
   background: none;
   border: none;
   padding: 4px 0;
@@ -23,15 +84,34 @@
   overflow-wrap: anywhere;
   cursor: pointer;
 }
-
-/* 완료된 항목의 글자에만 취소선 적용 */
-.completed .todoText {
-  text-decoration: line-through;
-  color: #666;
-}
-
-.deleteButton {
+.todoText::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+  border: 2px solid #d1d6db;
+  border-radius: 50%;
   flex-shrink: 0;
-  color: #a32020;
-  cursor: pointer;
+  box-sizing: border-box;
+}
+.completed .todoText { text-decoration: line-through; color: #8b95a1; }
+.completed .todoText::before { content: "✓"; background: #3182f6; border-color: #3182f6; color: white; font-size: 15px; font-weight: bold; text-align: center; line-height: 18px; }
+.priorityBadge { flex-shrink: 0; padding: 5px 9px; border-radius: 8px; font-size: 12px; font-weight: 700; }
+.priorityHigh { color: #d92d3c; background: #feecec; }
+.priorityNormal { color: #2272d4; background: #e8f3ff; }
+.priorityLow { color: #16834d; background: #e8f7ef; }
+.deleteButton { flex-shrink: 0; color: #6b7684; background: #f2f4f6; border: 0; border-radius: 8px; padding: 7px 10px; font-size: 12px; cursor: pointer; }
+.deleteButton:hover { color: #d92d3c; background: #feecec; }
+#emptyMessage { color: #6b7684; text-align: center; padding: 34px 0 20px; margin: 0; font-size: 14px; }
+.footer { text-align: center; color: #6b7684; font-size: 13px; }
+
+@media (max-width: 480px) {
+  .container { margin: 32px auto; padding: 0 16px; }
+  #title { font-size: 30px; }
+  .card { padding: 18px; border-radius: 20px; }
+  .inputGroup { flex-wrap: wrap; }
+  #todoInput { flex-basis: 100%; }
+  #prioritySelect { flex: 1; }
+  #addButton { flex: 1; }
+  #todoList li { gap: 6px; }
+  .todoText { gap: 8px; font-size: 14px; }
 }

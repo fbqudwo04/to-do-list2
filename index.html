@@ -1,25 +1,50 @@
 <!DOCTYPE html>
 <html lang="ko">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./style.css">
-    <title>오늘의 할 일</title>
-  </head>
-  <body>
-    <h1 id="title">오늘의 할 일</h1>
-    <p id="message">할 일을 관리해 보세요.</p>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./style.css">
+  <title>오늘의 할 일</title>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <span class="eyebrow">MY TO-DO LIST</span>
+      <h1 id="title">오늘의 할 일</h1>
+      <p id="message">하나씩 완료하며 오늘을 채워보세요.</p>
+    </header>
 
-    <input id="todoInput" type="text" placeholder="할 일을 입력하세요">
-    <button id="addButton">추가</button>
+    <section class="card">
+      <div class="sectionHeading">
+        <h2>할 일 추가</h2>
+      </div>
+      <div class="inputGroup">
+        <input id="todoInput" type="text" placeholder="할 일을 입력하세요" aria-label="할 일">
+        <select id="prioritySelect" aria-label="우선순위">
+          <option value="높음">높음</option>
+          <option value="보통" selected>보통</option>
+          <option value="낮음">낮음</option>
+        </select>
+        <button id="addButton" type="button">추가</button>
+      </div>
+    </section>
 
-    <p id="todoCount" aria-live="polite"></p>
-
-    <ul id="todoList">
-      <li>JavaScript 공부하기</li>
-      <li>과제 제출하기</li>
-    </ul>
-
-    <script src="./script.js"></script>
-  </body>
+    <section class="card listCard">
+      <div class="sectionHeading">
+        <h2>나의 할 일</h2>
+        <button id="resetButton" type="button">전체 초기화</button>
+      </div>
+      <p id="todoCount" aria-live="polite"></p>
+      <div class="filterGroup" role="group" aria-label="상태 필터">
+        <button class="filterButton active" data-filter="all" aria-pressed="true" type="button">전체</button>
+        <button class="filterButton" data-filter="active" aria-pressed="false" type="button">진행 중</button>
+        <button class="filterButton" data-filter="completed" aria-pressed="false" type="button">완료</button>
+      </div>
+      <ul id="todoList"></ul>
+      <p id="emptyMessage" hidden></p>
+    </section>
+    <p class="footer">할 일은 이 브라우저에 자동 저장돼요.</p>
+  </main>
+  <script src="./script.js"></script>
+</body>
 </html>
